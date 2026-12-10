@@ -1,10 +1,18 @@
+#MOD / fonts
+set $mod Mod1
+font pango:DejaVu Sans Mono 10
+floating_modifier $mod
+
 #startup app
 exec_always --no-startup-id picom -b
+
 exec_always --no-startup-id ~/.config/polybar/launch.sh
 
 #wallpaper
 exec_always --no-startup-id ~/.fehbg
 bindsym $mod+Shift+w exec --no-startup-id feh --bg-fill "$(zenity --file-selection --title='Pilih Wallpaper')"
+
+#for_window [title="wallpaper-mpv"] floating enable, border none, move position 0 0, resize set 1280 720
 
 # widget polybar
 exec_always --no-startup-id $HOME/.config/polybar/launch-widget.sh
@@ -14,12 +22,8 @@ exec_always --no-startup-id autotiling
 
 # gaps
 gaps inner 5
-gaps outer 5
-
-#MOD / fonts
-set $mod Mod1
-font pango:monospace 10
-floating_modifier $mod
+gaps outer 4
+gaps top 42
 
 # Terminal
 bindsym $mod+Return exec --no-startup-id env GALLIUM_DRIVER=virpipe MESA_GL_VERSION_OVERRIDE=3.1 alacritty
@@ -62,7 +66,6 @@ bindsym $mod+Ctrl+j mark --add _swap; focus down; swap container with mark _swap
 bindsym $mod+Ctrl+k mark --add _swap; focus up; swap container with mark _swap; focus up; unmark _swap
 bindsym $mod+Ctrl+l mark --add _swap; focus right; swap container with mark _swap; focus right; unmark _swap
 
-
 # Split
 bindsym $mod+v split v
 bindsym $mod+b split h
@@ -102,5 +105,3 @@ bindsym $mod+Shift+8 move container to workspace number $ws8
 
 #floating window
 bindsym $mod+Shift+space floating toggle
-floating_modifier $mod
-
